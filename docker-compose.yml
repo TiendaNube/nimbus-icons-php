@@ -2,10 +2,11 @@ version: "3"
 
 services:
     apache:
-        image: "php:7.2-apache"
+        # PHP 8.4 (security support until 2028-12-31), pinned by digest; bump tag + digest together
+        image: "php:8.4-apache@sha256:95c1a1dfaaffef4bcfee563838c50620457a3c00196c4bf5ddb66934d707fea2"
         container_name: nimbus_icons_php
         restart: always
         ports:
-            - "3007:80"
+            - "127.0.0.1:3007:80"
         volumes:
-            - ./:/var/www/html
+            - ./:/var/www/html:ro

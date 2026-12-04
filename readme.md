@@ -32,7 +32,9 @@ Params allowed on `Icon::get()` method
 | -------- | ---------- | -------- | --------- |
 | `$name`  | **string** | _true_   | null      |
 | `$size`  | **int**    | _false_  | 16        |
-| `$color` | **string** | _false_  | "#000000" |
+| `$color` | **string** | _false_  | "currentColor" |
+
+`$name` must be one of the available icons (letters, numbers, `-` and `_`). `$color` accepts a color keyword (`currentColor`, `inherit`, `transparent`, `red`...) or a hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`). Any other value throws an `InvalidArgumentException`. An unknown icon name returns an empty string.
 
 ### Available Icons
 
@@ -225,3 +227,9 @@ $ docker compose up -d
 ```
 
 And open: `http://localhost:3007/src/example.php` to see live sample.
+
+Run the tests:
+
+```sh
+$ php tests/IconTest.php
+```
