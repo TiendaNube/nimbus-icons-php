@@ -27,7 +27,7 @@ Nimbus\Icon::get(string $name, int $size = 16, string $color = 'currentColor'): 
 The risk sits in the applications that consume the library: they may pass user-controlled values to `Icon::get()`, and they print its output directly into HTML. So the library treats every argument as untrusted:
 
 - `$name` must match `^[a-zA-Z0-9][a-zA-Z0-9_-]*$`, and the resolved path (`realpath`) must stay inside `src/static/nimbus-icons/`. This blocks path traversal (CRK-9896).
-- `$color` must be a color keyword or a hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`), and is HTML-encoded before it goes into the `fill` attribute. This blocks attribute injection / XSS (CRK-9897).
+- `$color` must be a keyword from an allow-list (`currentColor`, `inherit`, `transparent`, `none` and the CSS named colors, case-insensitive) or a hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`), and is HTML-encoded before it goes into the `fill` attribute. This blocks attribute injection / XSS (CRK-9897).
 - Invalid `$name` or `$color` throws `InvalidArgumentException`. The message does not echo the input. An unknown but valid name returns `''`.
 - `$size` is typed `int`, so it cannot carry markup.
 - The SVG files are trusted: they are copied from the Nimbus design system repository and are never uploaded or generated at runtime.

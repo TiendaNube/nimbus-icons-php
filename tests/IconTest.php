@@ -19,10 +19,12 @@ function throws(callable $fn): bool {
 $svg = Icon::get('home', 40, '#000000');
 check('renders icon with size and fill', strpos($svg, '<svg fill="#000000"') === 0 && strpos($svg, 'width="40"') !== false);
 check('default color is currentColor', strpos(Icon::get('home'), 'fill="currentColor"') !== false);
-foreach (['red', 'inherit', 'transparent', '#fff', '#ffff', '#a1b2c3', '#a1b2c3d4'] as $c) {
+foreach (['red', 'Red', 'rebeccapurple', 'inherit', 'transparent', 'none', 'currentcolor', '#fff', '#ffff', '#a1b2c3', '#A1B2C3D4'] as $c) {
     check("accepts color $c", strpos(Icon::get('home', 16, $c), 'fill="' . $c . '"') !== false);
 }
-check('accepts uppercase icon name', Icon::get('Pix') !== '');
+check('renders lowercase icon file', Icon::get('pix') !== '');
+// Files are lowercase, so on case-sensitive filesystems this may return '' but must not throw
+check('accepts uppercase icon name', !throws(function () { Icon::get('Pix'); }));
 check('unknown icon returns empty string', Icon::get('does-not-exist') === '');
 
 // CRK-9896: path traversal
@@ -31,7 +33,7 @@ foreach (['../home', '../../config', '..', '/etc/passwd', 'home/../home', 'nimbu
 }
 
 // CRK-9897: XSS through color
-foreach (['red" onload="alert(1)', '"><script>alert(1)</script>', "red\n", 'url(javascript:alert(1))', 'rgb(0,0,0)', '#12345', '#ggg', '', "red'"] as $c) {
+foreach (['red" onload="alert(1)', '"><script>alert(1)</script>', "red\n", 'url(javascript:alert(1))', 'rgb(0,0,0)', '#12345', '#ggg', '', "red'", 'foo', 'redd'] as $c) {
     check('rejects color ' . json_encode($c), throws(function () use ($c) { Icon::get('home', 16, $c); }));
 }
 

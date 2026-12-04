@@ -34,7 +34,7 @@ Params allowed on `Icon::get()` method
 | `$size`  | **int**    | _false_  | 16        |
 | `$color` | **string** | _false_  | "currentColor" |
 
-`$name` must be one of the available icons (letters, numbers, `-` and `_`). `$color` accepts a color keyword (`currentColor`, `inherit`, `transparent`, `red`...) or a hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`). Any other value throws an `InvalidArgumentException`. An unknown icon name returns an empty string.
+`$name` must be one of the available icons (letters, numbers, `-` and `_`). `$color` accepts `currentColor`, `inherit`, `transparent`, `none`, a CSS named color (`red`, `rebeccapurple`...) or a hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`). Any other value throws an `InvalidArgumentException`. An unknown icon name returns an empty string.
 
 ### Available Icons
 
